@@ -97,6 +97,12 @@
     background-color: #a5b4fc;
     cursor: not-allowed;
   }
+
+  .response-message {
+    margin: 0;
+    color: #334155;
+    font-weight: 500;
+  }
   
   @media (max-width: 768px) {
     .exam-creation-container {

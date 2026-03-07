@@ -6,7 +6,7 @@
     </a>
   </div>
 
-  <form (ngSubmit)="createExam()" #examForm="ngForm" class="exam-form">
+  <form (ngSubmit)="createExam(examForm)" #examForm="ngForm" class="exam-form">
     <div class="form-group">
       <label for="title">Exam Title</label>
       <input type="text" id="title" name="title" [(ngModel)]="exam.title" required 
@@ -26,9 +26,11 @@
     </div>
 
     <div class="form-actions">
-      <button type="submit" [disabled]="examForm.invalid" class="submit-button">
-        Create Exam
+      <button type="submit" [disabled]="examForm.invalid || isSubmitting" class="submit-button">
+        {{ isSubmitting ? 'Creating...' : 'Create Exam' }}
       </button>
     </div>
+
+    <p *ngIf="response" class="response-message">{{ response }}</p>
   </form>
 </div>

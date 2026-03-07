@@ -53,9 +53,24 @@ public class AdminServiceImpl implements AdminService {
         Response response = new Response();
 
         try {
+            if (userId == null || userId <= 0) {
+                throw new RuntimeException("Invalid user id");
+            }
+            if (exam == null
+                    || isBlank(exam.getTitle())
+                    || isBlank(exam.getDescription())
+                    || exam.getDuration() <= 0) {
+                throw new RuntimeException("Title, description and duration are required");
+            }
+
             User user = userRepository.findById(userId)
                     .orElseThrow(() -> new RuntimeException("User not found"));
+            if (!"ADMIN".equalsIgnoreCase(user.getRole())) {
+                throw new RuntimeException("Only ADMIN can create exams");
+            }
 
+            exam.setTitle(exam.getTitle().trim());
+            exam.setDescription(exam.getDescription().trim());
             exam.setUser(user);
             exam.setCreatedTime(LocalDateTime.now());
 
@@ -69,6 +84,10 @@ public class AdminServiceImpl implements AdminService {
         }
 
         return response;
+    }
+
+    private boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
     }
 
     // ================= ADD QUESTION =================

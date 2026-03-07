@@ -1,5 +1,18 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
+import { Observable } from 'rxjs';
+
+export interface ExamPayload {
+  title: string;
+  description: string;
+  duration: number;
+}
+
+export interface ApiResponse<T> {
+  status: string;
+  res: T;
+}
 
 @Injectable({
   providedIn: 'root'
@@ -9,16 +22,15 @@ export class AdminServiceService {
 
 
   constructor(private http: HttpClient) {}
-  // private baseUrl: string = 'http://localhost:8080';
-  private baseUrl: string = 'https://onlineexamportalbackend.up.railway.app';
+  private baseUrl: string = environment.apiUrl;
 
 
   listAdminExams(id: number) {
     return this.http.get(`${this.baseUrl}/admin/exams/${id}`);
   }
 
-  createExam(userId: number, exam: any) {
-    return this.http.post(`${this.baseUrl}/admin/create-exam/${userId}`, exam);
+  createExam(userId: number, exam: ExamPayload): Observable<ApiResponse<any>> {
+    return this.http.post<ApiResponse<any>>(`${this.baseUrl}/admin/create-exam/${userId}`, exam);
   }
 
   getResults(examId: number) {

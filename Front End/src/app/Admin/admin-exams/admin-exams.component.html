@@ -11,7 +11,7 @@
             <div class="exam-content">
                 <div class="exam-meta">
                     <h2 class="exam-name">{{exam.title}}</h2>
-                    <span class="exam-stat">{{exam.questions.length}} Questions</span>
+                    <span class="exam-stat">{{(exam.questions?.length || 0)}} Questions</span>
                 </div>
                 
                 <p class="exam-details">{{exam.description}}</p>

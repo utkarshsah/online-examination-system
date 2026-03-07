@@ -52,7 +52,10 @@ public class AdminController {
             @RequestBody Exam exam) {
 
         Response response = adminService.createExam(userId, exam);
-        return new ResponseEntity<>(response, HttpStatus.CREATED);
+        HttpStatus status = "SUCCESS".equals(response.getStatus())
+                ? HttpStatus.CREATED
+                : HttpStatus.BAD_REQUEST;
+        return new ResponseEntity<>(response, status);
     }
 
     // ✅ Add question to exam

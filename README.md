@@ -1,123 +1,78 @@
+# Online Exam Portal
 
-# 📚 Online Exam Portal
+Online Exam Portal is a full-stack exam management system built with Spring Boot, Angular, and MySQL.
 
-![Java](https://img.shields.io/badge/Java-17-orange?style=flat-square)
-![SpringBoot](https://img.shields.io/badge/SpringBoot-2.3.3-brightgreen?style=flat-square)
-![Angular](https://img.shields.io/badge/Angular-CLI-red?style=flat-square)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square)
-![Database](https://img.shields.io/badge/Database-blue?style=flat-square)
+## Tech Stack
 
-An Online Exam Management System built with **Spring Boot 2.3.3**, **Angular CLI**, **MySQL (via XAMPP)**, and **Java 17**.
+- Backend: Spring Boot 3.4.4, Java 17, Spring Data JPA, Spring Security
+- Frontend: Angular 19 (standalone components)
+- Database: MySQL
 
----
+## Implemented Features
 
-## ✨ Features
+- User registration and login (ADMIN/STUDENT)
+- Admin exam management (create, update, list)
+- Question management per exam
+- Student exam attempt flow
+- Timer with auto-submit on timeout
+- Result evaluation and result views
 
-- 📝 Create and manage online exams
-- 🎯 Conduct timed quizzes and tests
-- 👨‍🎓 Student registration and login
-- 👩‍🏫 Admin panel for managing exams and questions
-- 📊 Instant result evaluation and analysis
-- 🔒 Secure authentication and authorization
-- 🌐 Responsive and user-friendly UI
+## Project Structure
 
----
+- `Backend` - Spring Boot API
+- `Front End` - Angular application
+- `screenshots` - UI screenshots
 
-## 🚀 Live Demo
+## Setup and Run (Local)
 
-👉 [Try Online Exam Portal Live](https://onlineexamportal.up.railway.app)  
-
----
-## 🛠️ Tech Stack
-
-| Frontend | Backend | Database |
-|:--------:|:-------:|:--------:|
-| Angular | Spring Boot | MySQL |
-
----
-
-## 🖥️ Languages Used
-
-- **HTML5**
-- **CSS3**
-- **TypeScript** (for Angular)
-- **Java** (for Spring Boot backend)
-- **SQL** (for database)
-
----
-
-## 🚀 Getting Started
-
-### 1. Clone the repository
+### 1) Clone
 
 ```bash
-git clone https://github.com/mulayharshal/OnlineExamPortal.git
-cd OnlineExamPortal
+git clone https://github.com/jaikumar760/online-Examination-system-.git
+cd online-Examination-system-
 ```
 
-### 2. Set up the Backend
+### 2) Backend
 
 ```bash
 cd Backend
 ```
-- Open the project in your favorite IDE (IntelliJ IDEA, Eclipse, etc.)
-- Configure MySQL database settings in `src/main/resources/application.properties`
-- Run the Spring Boot application
 
-### 3. Set up the Frontend
+Update `src/main/resources/application.properties` with your DB settings:
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/online_exam
+spring.datasource.username=root
+spring.datasource.password=your_password
+spring.jpa.hibernate.ddl-auto=update
+server.port=8081
+```
+
+Run backend:
+
+```bash
+./mvnw spring-boot:run
+```
+
+On Windows:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+### 3) Frontend
 
 ```bash
 cd "Front End"
-```
-- Install dependencies:
-
-```bash
 npm install
-```
-
-- Start the Angular development server:
-
-```bash
 ng serve
 ```
-By default, it runs at [http://localhost:4200](http://localhost:4200)
 
----
+Frontend runs on `http://localhost:4200` and uses backend on `http://localhost:8081`.
 
-## ⚙️ Backend Configuration
+## Future Enhancements
 
-Edit the `application.properties` file:
-
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/online_exam_db
-spring.datasource.username=root
-spring.datasource.password=yourpassword
-spring.jpa.hibernate.ddl-auto=update
-server.port=8080
-```
-
----
-
-## 📸 Screenshots
-
-### Home Page
-![Home Page](./screenshots/homepage.png)
-
-### Admin Dashboard
-![Exam Dashboard](./screenshots/adminDashboard.png)
-
-### Results Page
-![Result Page](./screenshots/resultpage.png)
-
-
----
-
-## 💡 Future Enhancements
-
-- Add OTP-based authentication
-- Timer with auto-submit for exams
+- OTP-based authentication
 - PDF generation for results/certificates
 - Real-time monitoring for online exams
 - Analytics dashboard for admin users
-
----

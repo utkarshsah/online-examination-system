@@ -17,7 +17,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "exam")
-@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+@JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
 public class Exam {
 
     @Id
@@ -31,7 +31,11 @@ public class Exam {
 
     // 🔥 NEW FIELD (VERY IMPORTANT)
     @Column(nullable = false)
-    private Integer version = 1;   // default version
+    private Integer version = 1; // default version
+
+    // Track number of questions
+    @Column(nullable = false)
+    private int numQuestion = 0;
 
     // 🔥 QUICK FIX: user ko poori tarah ignore
     @ManyToOne(fetch = FetchType.LAZY)
@@ -41,53 +45,68 @@ public class Exam {
 
     // ===== getters & setters =====
 
-    public Long getId() { 
-        return id; 
-    }
-    public void setId(Long id) { 
-        this.id = id; 
+    public Long getId() {
+        return id;
     }
 
-    public String getTitle() { 
-        return title; 
-    }
-    public void setTitle(String title) { 
-        this.title = title; 
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public String getDescription() { 
-        return description; 
-    }
-    public void setDescription(String description) { 
-        this.description = description; 
+    public String getTitle() {
+        return title;
     }
 
-    public int getDuration() { 
-        return duration; 
-    }
-    public void setDuration(int duration) { 
-        this.duration = duration; 
+    public void setTitle(String title) {
+        this.title = title;
     }
 
-    public LocalDateTime getCreatedTime() { 
-        return createdTime; 
+    public String getDescription() {
+        return description;
     }
-    public void setCreatedTime(LocalDateTime createdTime) { 
-        this.createdTime = createdTime; 
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public int getDuration() {
+        return duration;
+    }
+
+    public void setDuration(int duration) {
+        this.duration = duration;
+    }
+
+    public LocalDateTime getCreatedTime() {
+        return createdTime;
+    }
+
+    public void setCreatedTime(LocalDateTime createdTime) {
+        this.createdTime = createdTime;
     }
 
     // ✅ VERSION GETTER / SETTER
     public Integer getVersion() {
         return version;
     }
+
     public void setVersion(Integer version) {
         this.version = version;
     }
 
-    public User getUser() { 
-        return user; 
+    public int getNumQuestion() {
+        return numQuestion;
     }
-    public void setUser(User user) { 
-        this.user = user; 
+
+    public void setNumQuestion(int numQuestion) {
+        this.numQuestion = numQuestion;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }

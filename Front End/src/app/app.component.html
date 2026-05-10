@@ -1,2 +1,40 @@
+<!-- GLOBAL TOP NAVBAR -->
+<nav class="modern-navbar" *ngIf="showNavbar">
+  <div class="navbar-container">
+    <div class="navbar-brand">
+      <i class="fas fa-graduation-cap brand-icon"></i>
+      <span class="brand-text">ExamPortal</span>
+    </div>
 
-<router-outlet />
+    <!-- STUDENT LINKS -->
+    <div class="navbar-links" *ngIf="userRole === 'STUDENT'">
+      <a routerLink="/exams" routerLinkActive="active" class="nav-link">
+        <i class="fas fa-list"></i> Browse Exams
+      </a>
+      <a [routerLink]="['/results', userId]" routerLinkActive="active" class="nav-link">
+        <i class="fas fa-chart-pie"></i> My Results
+      </a>
+    </div>
+
+    <!-- ADMIN LINKS -->
+    <div class="navbar-links" *ngIf="userRole === 'ADMIN'">
+      <a routerLink="/admin/exams" routerLinkActive="active" class="nav-link">
+        <i class="fas fa-tasks"></i> Manage Exams
+      </a>
+      <a [routerLink]="['/admin/createExam', userId]" routerLinkActive="active" class="nav-link">
+        <i class="fas fa-plus-circle"></i> Create Exam
+      </a>
+    </div>
+
+    <div class="navbar-actions">
+      <button class="nav-btn-logout" (click)="logout()">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main [class.has-navbar]="showNavbar">
+  <router-outlet></router-outlet>
+</main>

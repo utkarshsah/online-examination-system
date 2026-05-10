@@ -1,34 +1,47 @@
-<div class="exams-container">
-  <div class="exams-header-wrapper">
-    <h1 class="exams-header">Available Exams</h1>
+<div class="dashboard-wrapper">
+  <div class="container">
+    <div class="dashboard-header-wrapper">
+      <div>
+        <h1 class="dashboard-header">Browse Exams</h1>
+        <p class="dashboard-subtitle">Select an exam to begin testing your knowledge.</p>
+      </div>
 
-    <a [routerLink]="['/results', userId]" class="view-results-btn">
-      <i class="fas fa-chart-bar"></i> View Your Results
-    </a>
-  </div>
+      <a [routerLink]="['/results', userId]" class="btn-secondary">
+        <i class="fas fa-chart-pie"></i> My Results
+      </a>
+    </div>
 
-  <div class="exam-grid">
-    <div *ngFor="let exam of exams" class="exam-card">
+    <div class="exam-grid">
+      <div *ngFor="let exam of exams" class="modern-card exam-card">
+        
+        <div class="exam-card-top">
+          <div class="exam-icon">
+            <i class="fas fa-laptop-code"></i>
+          </div>
+          <span class="exam-badge">
+            <i class="far fa-clock"></i> {{ exam.duration }} Min
+          </span>
+        </div>
 
-      <div class="exam-card-top">
         <div class="exam-info">
           <h2 class="exam-title">{{ exam.title }}</h2>
           <p class="exam-description">{{ exam.description }}</p>
         </div>
-        <span class="exam-duration">{{ exam.duration }} min</span>
-      </div>
 
-      <div class="exam-card-bottom">
-        <div class="exam-stats">
-          <i class="fas fa-question-circle stat-icon"></i>
-          <span>Multiple Choice Questions</span>
+        <div class="exam-divider"></div>
+
+        <div class="exam-card-bottom">
+          <div class="exam-stats">
+            <i class="fas fa-list-ul stat-icon"></i>
+            <span>{{ exam.numQuestion || 0 }} Questions</span>
+          </div>
+
+          <a [routerLink]="['/student/exam', exam.id]" class="btn-primary start-btn">
+            Start <i class="fas fa-arrow-right"></i>
+          </a>
         </div>
 
-        <a [routerLink]="['/student/exam', exam.id]" class="start-exam-btn">
-          <i class="fas fa-play"></i> Start Exam
-        </a>
       </div>
-
     </div>
   </div>
 </div>

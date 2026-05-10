@@ -1,36 +1,104 @@
-<div class="exam-creation-container">
-  <div class="exam-creation-header">
-    <h2>Create New Exam</h2>
-    <a [routerLink]="['/admin/exams']" class="back-button">
-      <i class="fas fa-arrow-left"></i> Back to Exams
-    </a>
+<div class="dashboard-wrapper">
+  <div class="container" style="max-width: 800px;">
+    
+    <div class="dashboard-header-wrapper">
+      <div>
+        <h2 class="dashboard-header">Create New Exam</h2>
+        <p class="dashboard-subtitle">Configure a new assessment for your students.</p>
+      </div>
+      <a [routerLink]="['/admin/exams']" class="btn-secondary">
+        <i class="fas fa-arrow-left"></i> Back to Exams
+      </a>
+    </div>
+
+    <div class="modern-card p-4">
+      <form (ngSubmit)="createExam(examForm)" #examForm="ngForm" class="modern-form">
+        
+        <div class="form-group mb-4">
+          <label for="title" class="form-label">Exam Title</label>
+          <input type="text" id="title" name="title" [(ngModel)]="exam.title" required 
+                 placeholder="Enter exam title" class="modern-input">
+        </div>
+        
+        <div class="form-group mb-4">
+          <label for="description" class="form-label">Description</label>
+          <textarea id="description" name="description" [(ngModel)]="exam.description" required
+                    placeholder="Enter exam description" class="modern-input" rows="4"></textarea>
+        </div>
+        
+        <div class="form-group mb-4">
+          <label for="duration" class="form-label">Duration (minutes)</label>
+          <input type="number" id="duration" name="duration" [(ngModel)]="exam.duration" required
+                 placeholder="Enter duration in minutes" class="modern-input" min="1">
+        </div>
+
+        <!-- AI GENERATION TOGGLE -->
+        <div class="ai-toggle-box">
+          <div class="ai-icon">
+            <i class="fas fa-robot"></i>
+          </div>
+          <div class="ai-content">
+            <label for="generateWithAI" class="ai-label">Generate Test Questions using AI</label>
+            <p class="ai-description">Automatically generate multiple-choice questions for this exam based on the title and description.</p>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="generateWithAI" name="generateWithAI" [(ngModel)]="generateWithAI">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <!-- NUMBER OF AI QUESTIONS -->
+        <div class="form-group mb-4 ai-num-box" *ngIf="generateWithAI">
+          <label for="numQuestions" class="form-label"><i class="fas fa-magic text-primary"></i> Number of AI Questions to Generate</label>
+          <input type="number" id="numQuestions" name="numQuestions" [(ngModel)]="numQuestions" required
+                 class="modern-input" min="1" max="50">
+        </div>
+
+        <!-- FILE UPLOAD (Optional) -->
+        <div class="form-group mb-4 ai-file-box" *ngIf="generateWithAI">
+          <label for="pdfFile" class="form-label">
+            <i class="fas fa-file-pdf text-danger"></i> Upload PDF (Optional)
+          </label>
+          <p class="form-text text-muted mb-2">Upload a PDF file (max 10MB) to generate questions from its content.</p>
+          
+          <div class="file-upload-wrapper">
+            <input type="file" id="pdfFile" name="pdfFile" (change)="onFileSelected($event)" 
+                   accept=".pdf" class="form-control modern-input" [disabled]="isSubmitting">
+          </div>
+
+          <!-- File Error Message -->
+          <p *ngIf="fileError" class="text-danger mt-2 small">
+            <i class="fas fa-exclamation-circle"></i> {{ fileError }}
+          </p>
+
+          <!-- Selected File Info -->
+          <div *ngIf="selectedFile" class="file-selected-info mt-3 p-3 bg-light rounded">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <i class="fas fa-file-pdf text-danger"></i>
+                <strong>{{ selectedFile.name }}</strong>
+                <small class="text-muted ms-2">({{ (selectedFile.size / 1024 / 1024).toFixed(2) }}MB)</small>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline-danger" (click)="clearFile()">
+                <i class="fas fa-times"></i> Remove
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions mt-5">
+          <button type="submit" [disabled]="examForm.invalid || isSubmitting" class="btn-primary" style="width: 100%;">
+            <i class="fas" [ngClass]="isSubmitting ? 'fa-spinner fa-spin' : 'fa-plus-circle'"></i>
+            {{ isSubmitting ? 'Creating Exam...' : 'Create Exam' }}
+          </button>
+        </div>
+
+        <p *ngIf="response" class="response-message mt-3 text-center"
+           [ngClass]="response.toLowerCase().includes('success') ? 'text-success' : 'text-danger'">
+          {{ response }}
+        </p>
+      </form>
+    </div>
+
   </div>
-
-  <form (ngSubmit)="createExam(examForm)" #examForm="ngForm" class="exam-form">
-    <div class="form-group">
-      <label for="title">Exam Title</label>
-      <input type="text" id="title" name="title" [(ngModel)]="exam.title" required 
-             placeholder="Enter exam title" class="form-input">
-    </div>
-    
-    <div class="form-group">
-      <label for="description">Description</label>
-      <textarea id="description" name="description" [(ngModel)]="exam.description" required
-                placeholder="Enter exam description" class="form-textarea" rows="4"></textarea>
-    </div>
-    
-    <div class="form-group">
-      <label for="duration">Duration (minutes)</label>
-      <input type="number" id="duration" name="duration" [(ngModel)]="exam.duration" required
-             placeholder="Enter duration in minutes" class="form-input" min="1">
-    </div>
-
-    <div class="form-actions">
-      <button type="submit" [disabled]="examForm.invalid || isSubmitting" class="submit-button">
-        {{ isSubmitting ? 'Creating...' : 'Create Exam' }}
-      </button>
-    </div>
-
-    <p *ngIf="response" class="response-message">{{ response }}</p>
-  </form>
 </div>

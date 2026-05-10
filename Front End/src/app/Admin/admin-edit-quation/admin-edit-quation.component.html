@@ -1,80 +1,80 @@
-<div class="question-edit-container">
-    <div class="edit-header">
-      <h2 class="edit-title">Edit Question</h2>
-      <a [routerLink]="['/admin/quations/', examId]" class="back-link">
+<div class="dashboard-wrapper">
+  <div class="container" style="max-width: 800px;">
+    
+    <div class="dashboard-header-wrapper">
+      <div>
+        <h2 class="dashboard-header">Edit Question</h2>
+        <p class="dashboard-subtitle">Update the content or options for this question.</p>
+      </div>
+      <a [routerLink]="['/admin/quations/', examId]" class="btn-secondary">
         <i class="fas fa-arrow-left"></i> Back to Questions
       </a>
     </div>
-  
-    <form (ngSubmit)="updateQuestion()" #questionForm="ngForm" class="edit-question-form">
-      <!-- Question Content -->
-      <div class="form-group">
-        <label for="content">Question Text</label>
-        <textarea id="content" name="content" [(ngModel)]="question.content" required
-                  class="form-control" placeholder="Enter the question" rows="3"></textarea>
-      </div>
-  
-      <!-- Options Grid -->
-      <div class="options-grid">
-        <!-- Option A -->
-        <div class="option-group" [class.is-correct]="question.correctAnswer === 'A'">
-          <label for="optionA">Option A</label>
-          <div class="option-input">
-            <span class="option-letter">A</span>
-            <input type="text" id="optionA" name="optionA" [(ngModel)]="question.optionA" required
-                   class="form-control" placeholder="Enter option A">
+
+    <div class="modern-card p-4">
+      <form (ngSubmit)="updateQuestion()" #questionForm="ngForm" class="modern-form">
+        <div class="form-group mb-4">
+          <label for="content" class="form-label">Question Text</label>
+          <textarea id="content" class="modern-input" name="content" [(ngModel)]="question.content" required 
+                    placeholder="Enter the question" rows="3"></textarea>
+        </div>
+
+        <div class="options-grid mb-4">
+          <div class="option-group" [class.correct-option]="question.correctAnswer === 'A'">
+            <label for="optionA">Option A</label>
+            <div class="option-input">
+              <span class="option-badge">A</span>
+              <input type="text" id="optionA" class="modern-input" name="optionA" [(ngModel)]="question.optionA" required 
+                     placeholder="Enter option A">
+            </div>
+          </div>
+
+          <div class="option-group" [class.correct-option]="question.correctAnswer === 'B'">
+            <label for="optionB">Option B</label>
+            <div class="option-input">
+              <span class="option-badge">B</span>
+              <input type="text" id="optionB" class="modern-input" name="optionB" [(ngModel)]="question.optionB" required 
+                     placeholder="Enter option B">
+            </div>
+          </div>
+
+          <div class="option-group" [class.correct-option]="question.correctAnswer === 'C'">
+            <label for="optionC">Option C</label>
+            <div class="option-input">
+              <span class="option-badge">C</span>
+              <input type="text" id="optionC" class="modern-input" name="optionC" [(ngModel)]="question.optionC" required 
+                     placeholder="Enter option C">
+            </div>
+          </div>
+
+          <div class="option-group" [class.correct-option]="question.correctAnswer === 'D'">
+            <label for="optionD">Option D</label>
+            <div class="option-input">
+              <span class="option-badge">D</span>
+              <input type="text" id="optionD" class="modern-input" name="optionD" [(ngModel)]="question.optionD" required 
+                     placeholder="Enter option D">
+            </div>
           </div>
         </div>
-  
-        <!-- Option B -->
-        <div class="option-group" [class.is-correct]="question.correctAnswer === 'B'">
-          <label for="optionB">Option B</label>
-          <div class="option-input">
-            <span class="option-letter">B</span>
-            <input type="text" id="optionB" name="optionB" [(ngModel)]="question.optionB" required
-                   class="form-control" placeholder="Enter option B">
-          </div>
+
+        <div class="form-group mb-4">
+          <label for="correctAnswer" class="form-label text-success"><i class="fas fa-check-circle"></i> Correct Answer</label>
+          <select id="correctAnswer" class="modern-input" name="correctAnswer" [(ngModel)]="question.correctAnswer" required>
+            <option value="" disabled>Select the correct option</option>
+            <option value="A">Option A</option>
+            <option value="B">Option B</option>
+            <option value="C">Option C</option>
+            <option value="D">Option D</option>
+          </select>
         </div>
-  
-        <!-- Option C -->
-        <div class="option-group" [class.is-correct]="question.correctAnswer === 'C'">
-          <label for="optionC">Option C</label>
-          <div class="option-input">
-            <span class="option-letter">C</span>
-            <input type="text" id="optionC" name="optionC" [(ngModel)]="question.optionC" required
-                   class="form-control" placeholder="Enter option C">
-          </div>
+
+        <div class="form-actions mt-5">
+          <button type="submit" class="btn-primary" [disabled]="questionForm.invalid" style="width: 100%;">
+            <i class="fas fa-save"></i> Update Question
+          </button>
         </div>
-  
-        <!-- Option D -->
-        <div class="option-group" [class.is-correct]="question.correctAnswer === 'D'">
-          <label for="optionD">Option D</label>
-          <div class="option-input">
-            <span class="option-letter">D</span>
-            <input type="text" id="optionD" name="optionD" [(ngModel)]="question.optionD" required
-                   class="form-control" placeholder="Enter option D">
-          </div>
-        </div>
-      </div>
-  
-      <!-- Correct Answer -->
-      <div class="form-group correct-answer-group">
-        <label for="correctAnswer">Correct Answer</label>
-        <select id="correctAnswer" name="correctAnswer" [(ngModel)]="question.correctAnswer" required
-                class="form-control">
-          <option value="" disabled>Select the correct option</option>
-          <option value="A">Option A</option>
-          <option value="B">Option B</option>
-          <option value="C">Option C</option>
-          <option value="D">Option D</option>
-        </select>
-      </div>
-  
-      <!-- Form Actions -->
-      <div class="form-actions">
-        <button type="submit" class="submit-button" [disabled]="questionForm.invalid">
-          <i class="fas fa-save"></i> Update Question
-        </button>
-      </div>
-    </form>
+      </form>
+    </div>
+
   </div>
+</div>

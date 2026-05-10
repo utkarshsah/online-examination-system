@@ -1,42 +1,64 @@
-<div class="questions-management-container">
-    <div class="questions-header">
-      <h2 class="page-title">Questions Management</h2>
-      <div class="action-buttons">
-        <a [routerLink]="['/admin/addquation/', examId]" class="primary-button">
-          <i class="fas fa-plus"></i> Add New Question
+<div class="dashboard-wrapper">
+  <div class="container" style="max-width: 900px;">
+    
+    <div class="dashboard-header-wrapper">
+      <div>
+        <h2 class="dashboard-header">Questions Management</h2>
+        <p class="dashboard-subtitle">Manage multiple-choice questions for this exam.</p>
+      </div>
+      <div class="header-actions" style="display: flex; gap: 1rem;">
+        <a [routerLink]="['/admin/addquation/', examId]" class="btn-primary">
+          <i class="fas fa-plus-circle"></i> Add Question
         </a>
-        <a [routerLink]="['/admin/exams']" class="secondary-button">
+        <a [routerLink]="['/admin/exams']" class="btn-secondary">
           <i class="fas fa-list"></i> View Exams
         </a>
       </div>
     </div>
-  
-    <div *ngIf="quations.length === 0" class="empty-state">
-      <i class="fas fa-question-circle"></i>
-      <p>No questions available yet</p>
-      <a [routerLink]="['/admin/addquation/', examId]" class="primary-button">
-        <i class="fas fa-plus"></i> Add Your First Question
+
+    <!-- EMPTY STATE -->
+    <div *ngIf="quations.length === 0" class="modern-card" style="text-align: center; padding: 4rem 2rem;">
+      <i class="fas fa-file-signature" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+      <h3 style="color: var(--text-primary); margin-bottom: 0.5rem; font-weight: 700;">No Questions Found</h3>
+      <p style="color: var(--text-secondary); margin-bottom: 2rem;">This exam doesn't have any questions yet.</p>
+      <a [routerLink]="['/admin/addquation/', examId]" class="btn-primary">
+        <i class="fas fa-plus"></i> Add First Question
       </a>
     </div>
-  
-    <div *ngFor="let question of quations" class="question-card">
-      <div class="question-content">
-        <h3>{{ question.content }}</h3>
-        <div class="options-grid">
-          <div class="option" [class.correct]="question.correctAnswer === 'A'">A) {{ question.optionA }}</div>
-          <div class="option" [class.correct]="question.correctAnswer === 'B'">B) {{ question.optionB }}</div>
-          <div class="option" [class.correct]="question.correctAnswer === 'C'">C) {{ question.optionC }}</div>
-          <div class="option" [class.correct]="question.correctAnswer === 'D'">D) {{ question.optionD }}</div>
+
+    <!-- QUESTION LIST -->
+    <div *ngFor="let question of quations; let i = index" class="modern-card question-card mb-4" style="padding: 1.5rem;">
+      <div class="question-header">
+        <span class="question-number">Q{{ i + 1 }}</span>
+        <h3 class="question-text">{{ question.content }}</h3>
+      </div>
+      
+      <div class="options-modern-grid mt-3">
+        <div class="modern-option" [class.is-correct]="question.correctAnswer === 'A'">
+          <span class="option-badge">A</span> {{ question.optionA }}
+        </div>
+        <div class="modern-option" [class.is-correct]="question.correctAnswer === 'B'">
+          <span class="option-badge">B</span> {{ question.optionB }}
+        </div>
+        <div class="modern-option" [class.is-correct]="question.correctAnswer === 'C'">
+          <span class="option-badge">C</span> {{ question.optionC }}
+        </div>
+        <div class="modern-option" [class.is-correct]="question.correctAnswer === 'D'">
+          <span class="option-badge">D</span> {{ question.optionD }}
         </div>
       </div>
-  
+
+      <div class="question-divider"></div>
+
       <div class="question-actions">
-        <a [routerLink]="['/admin/editquation', examId, question.id]" class="edit-button">
+        <a [routerLink]="['/admin/editquation', examId, question.id]" class="btn-secondary btn-sm">
           <i class="fas fa-edit"></i> Edit
         </a>
-        <button (click)="deleteQuestion(question.id)" class="delete-button">
+        <button (click)="deleteQuestion(question.id)" class="btn-delete btn-sm">
           <i class="fas fa-trash-alt"></i> Delete
         </button>
       </div>
     </div>
+
   </div>
+</div>

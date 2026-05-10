@@ -18,10 +18,10 @@ export interface ApiResponse<T> {
   providedIn: 'root'
 })
 export class AdminServiceService {
-  
 
 
-  constructor(private http: HttpClient) {}
+
+  constructor(private http: HttpClient) { }
   private baseUrl: string = environment.apiUrl;
 
 
@@ -43,25 +43,33 @@ export class AdminServiceService {
   addQuestion(examId: number, questionData: any) {
     return this.http.post(`${this.baseUrl}/admin/add-question/${examId}`, questionData);
   }
-  updateQuestion(questionId: number, question: any){
-   return this.http.put(`${this.baseUrl}/admin/update-question/${questionId}`, question)
+  updateQuestion(questionId: number, question: any) {
+    return this.http.put(`${this.baseUrl}/admin/update-question/${questionId}`, question)
   }
-  deleteQuation(questionId: number){
+  deleteQuation(questionId: number) {
     return this.http.delete(`${this.baseUrl}/admin/delete-question/${questionId}`)
   }
-  getExamDetails(examId: number){
+  getExamDetails(examId: number) {
     return this.http.get<any>(`${this.baseUrl}/admin/get-exam/${examId}`)
   }
 
-  updateExam(examId: number, exam: any){
+  updateExam(examId: number, exam: any) {
     return this.http.put<any>(`${this.baseUrl}/admin/update-exam/${examId}`, exam)
   }
 
   getQuestionById(questionId: number) {
     return this.http.get<any>(`${this.baseUrl}/admin/get-question/${questionId}`)
   }
- 
-  
 
-  
+  generateQuestionsWithAI(message: string, numQuestions: number, file?: File | null): Observable<any> {
+    const formData = new FormData();
+    formData.append('message', message);
+    formData.append('numQuestions', numQuestions.toString());
+    
+    if (file) {
+      formData.append('file', file);
+    }
+
+    return this.http.post<any>(environment.quizzerapiUrl, formData);
+  }
 }

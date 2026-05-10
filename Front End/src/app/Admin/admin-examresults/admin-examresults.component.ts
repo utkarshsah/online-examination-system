@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import { AdminServiceService } from '../../services/admin-service.service';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { NgFor, NgIf } from '@angular/common';
+import { NgFor, NgIf, NgClass } from '@angular/common';
 
 @Component({
   selector: 'app-admin-examresults',
-  imports: [NgFor,NgIf, RouterLink],
+  imports: [NgFor, NgIf, RouterLink, NgClass],
   templateUrl: './admin-examresults.component.html',
   styleUrl: './admin-examresults.component.css'
 })

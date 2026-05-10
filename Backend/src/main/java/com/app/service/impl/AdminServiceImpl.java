@@ -102,6 +102,10 @@ public class AdminServiceImpl implements AdminService {
             question.setExam(exam);
             questionRepository.save(question);
 
+            // ✅ Update numQuestion 
+            exam.setNumQuestion(exam.getNumQuestion() + 1);
+            examRepository.save(exam);
+
             response.setRes("Question added successfully");
             response.setStatus(Status.SUCCESS.name());
 
@@ -181,6 +185,16 @@ public class AdminServiceImpl implements AdminService {
         Response response = new Response();
 
         try {
+            // ✅ Fetch question to conditionally update exam numQuestion before deleting
+            Question question = questionRepository.findById(questionId).orElse(null);
+            if (question != null) {
+                Exam exam = question.getExam();
+                if (exam != null) {
+                    exam.setNumQuestion(Math.max(0, exam.getNumQuestion() - 1));
+                    examRepository.save(exam);
+                }
+            }
+
             answerRepository.deleteByQuestionId(questionId);
             questionRepository.deleteById(questionId);
 

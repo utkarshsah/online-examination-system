@@ -1,33 +1,52 @@
-<div class="exam-management-container">
-    <div class="management-header">
-        <h1 class="management-title">Exam Management</h1>
-        <a [routerLink]="['/admin/createExam/',userId]" class="primary-action-button">
-            <span class="button-icon">+</span> Create New Exam
-        </a>
-    </div>
-    
-    <div class="exam-grid">
-        <div *ngFor="let exam of exams" class="exam-item">
-            <div class="exam-content">
-                <div class="exam-meta">
-                    <h2 class="exam-name">{{exam.title}}</h2>
-                    <span class="exam-stat">{{(exam.questions?.length || 0)}} Questions</span>
-                </div>
+<div class="dashboard-wrapper">
+    <div class="container">
+        <div class="dashboard-header-wrapper">
+            <div>
+                <h1 class="dashboard-header">Exam Management</h1>
+                <p class="dashboard-subtitle">Create, monitor, and manage your examination platform.</p>
+            </div>
+            <a [routerLink]="['/admin/createExam/', userId]" class="btn-primary">
+                <i class="fas fa-plus-circle"></i> Create New Exam
+            </a>
+        </div>
+        
+        <div class="exam-grid">
+            <div *ngFor="let exam of exams" class="modern-card admin-exam-card">
                 
-                <p class="exam-details">{{exam.description}}</p>
-                <p class="exam-duration">Duration: {{exam.duration}} minutes</p>
-                
-                <div class="action-group">
-                    <a [routerLink]="['/admin/update/',userId, exam.id]" class="secondary-action-button">
-                        <span class="action-icon">✏️</span> Edit
+                <div class="exam-card-top">
+                    <div class="exam-info">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <h2 class="exam-title">{{exam.title}}</h2>
+                            <span class="exam-badge">
+                                <i class="fas fa-list-ol"></i> {{(exam.numQuestion || 0)}} Qs
+                            </span>
+                        </div>
+                        <p class="exam-description">{{exam.description}}</p>
+                    </div>
+                </div>
+
+                <div class="exam-divider"></div>
+
+                <div class="exam-card-bottom">
+                    <div class="exam-stats">
+                        <i class="far fa-clock stat-icon"></i>
+                        <span>{{exam.duration}} min</span>
+                    </div>
+                </div>
+
+                <!-- Admin Actions -->
+                <div class="admin-actions">
+                    <a [routerLink]="['/admin/update/', userId, exam.id]" class="btn-secondary btn-sm" title="Edit Properties">
+                        <i class="fas fa-edit"></i> Edit
                     </a>
-                    <a [routerLink]="['/admin/quations/', exam.id]" class="secondary-action-button">
-                        <span class="action-icon">?</span> Questions
+                    <a [routerLink]="['/admin/quations/', exam.id]" class="btn-secondary btn-sm" title="Manage Questions">
+                        <i class="fas fa-question-circle"></i> Questions
                     </a>
-                    <a [routerLink]="['/admin/results/', exam.id]" class="secondary-action-button">
-                        <span class="action-icon">📊</span> Results
+                    <a [routerLink]="['/admin/results/', exam.id]" class="btn-secondary btn-sm" title="View Results">
+                        <i class="fas fa-chart-bar"></i> Results
                     </a>
                 </div>
+
             </div>
         </div>
     </div>

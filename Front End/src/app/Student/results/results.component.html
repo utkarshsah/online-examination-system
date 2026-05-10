@@ -1,57 +1,72 @@
-<div class="results-container">
+<div class="dashboard-wrapper">
+  <div class="container">
 
-  <div class="results-header">
-    <h1 class="results-title">Exam Results</h1>
-    <a routerLink="/exams" class="back-button">
-      <i class="fas fa-arrow-left"></i> Back to Dashboard
-    </a>
-  </div>
-
-  <!-- EMPTY STATE -->
-  <div *ngIf="!loading && results.length === 0" class="empty-state">
-    <i class="fas fa-clipboard-list empty-icon"></i>
-    <h3>No Results Available</h3>
-    <p>You haven't taken any exams yet.</p>
-    <a routerLink="/exams" class="browse-exams-btn">
-      <i class="fas fa-search"></i> Browse Available Exams
-    </a>
-  </div>
-
-  <!-- RESULTS -->
-  <div *ngIf="results.length > 0" class="results-grid">
-
-    <div *ngFor="let result of results" class="result-card">
-
-      <!-- HEADER -->
-      <div class="card-header">
-        <h3 class="exam-name">{{ result.examTitle }}</h3>
-
-        <span
-          class="status-badge"
-          [ngClass]="{
-            'pass': result.status === 'PASS',
-            'fail': result.status === 'FAIL'
-          }">
-          {{ result.status }}
-        </span>
+    <div class="dashboard-header-wrapper">
+      <div>
+        <h1 class="dashboard-header">Performance Results</h1>
+        <p class="dashboard-subtitle">Review your past exam scores and statistics.</p>
       </div>
 
-      <!-- DETAILS -->
-      <div class="result-details">
-
-        <div class="detail-item">
-          <i class="fas fa-star"></i>
-          <span>Score: {{ result.score }}</span>
-        </div>
-
-        <div class="detail-item">
-          <i class="fas fa-percentage"></i>
-          <span>Percentage: {{ result.percentage | number:'1.0-2' }}%</span>
-        </div>
-
-      </div>
-
+      <a routerLink="/exams" class="btn-secondary">
+        <i class="fas fa-arrow-left"></i> Back to Exams
+      </a>
     </div>
-  </div>
 
+    <!-- EMPTY STATE -->
+    <div *ngIf="!loading && results.length === 0" class="modern-card empty-state">
+      <div class="empty-icon-wrapper">
+        <i class="fas fa-clipboard-list empty-icon"></i>
+      </div>
+      <h3>No Results Available</h3>
+      <p>You haven't completed any exams yet.</p>
+      <a routerLink="/exams" class="btn-primary mt-4">
+        Browse Available Exams <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+
+    <!-- RESULTS -->
+    <div *ngIf="results.length > 0" class="results-grid">
+
+      <div *ngFor="let result of results" class="modern-card result-card">
+
+        <!-- HEADER -->
+        <div class="card-header">
+          <div class="header-content">
+            <h3 class="exam-name">{{ result.examTitle }}</h3>
+          </div>
+          <span
+            class="status-badge"
+            [ngClass]="{
+              'pass': result.status === 'PASS',
+              'fail': result.status === 'FAIL'
+            }">
+            {{ result.status }}
+          </span>
+        </div>
+
+        <div class="result-divider"></div>
+
+        <!-- DETAILS -->
+        <div class="result-details">
+
+          <div class="detail-modern-row">
+            <div class="detail-label">
+              <i class="fas fa-star text-warning"></i> Score
+            </div>
+            <div class="detail-value">{{ result.score }}</div>
+          </div>
+
+          <div class="detail-modern-row">
+            <div class="detail-label">
+              <i class="fas fa-percentage text-primary"></i> Percentage
+            </div>
+            <div class="detail-value">{{ result.percentage | number:'1.0-2' }}%</div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
 </div>

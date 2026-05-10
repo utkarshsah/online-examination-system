@@ -1,140 +1,148 @@
 <!-- ================= EXAM HEADER ================= -->
-<div *ngIf="examdata; else examLoading">
-  <h1 class="exam-title">
-    Exam: {{ examdata?.title }}
-  </h1>
-
-  <p class="exam-description">
-    {{ examdata?.description }}
-  </p>
-
-  <p class="exam-instructions">
-    Please answer all questions before submitting.
-  </p>
-</div>
-
-<ng-template #examLoading>
-  <p class="loading-text">Loading exam details...</p>
-</ng-template>
-
-<!-- ================= EXAM BODY ================= -->
-<div class="exam-container">
-
-  <!-- Timer -->
-  <div class="timer-container">
-    <div class="timer">
-      <i class="fas fa-clock"></i>
-      <span>Time Remaining: {{ timerDisplay }}</span>
+<div class="exam-page-wrapper">
+  <div class="exam-header-section" *ngIf="examdata; else examLoading">
+    <div class="exam-header-content">
+      <h1 class="exam-title">
+        {{ examdata?.title }}
+      </h1>
+      <p class="exam-description">
+        {{ examdata?.description }}
+      </p>
+      <div class="exam-instructions">
+        <i class="fas fa-info-circle"></i> Please answer all questions before submitting.
+      </div>
     </div>
   </div>
 
-  <!-- Questions Loading -->
-  <div *ngIf="!quations || quations.length === 0" class="loading-state">
-    <div class="spinner"></div>
-    <p>Preparing your exam questions...</p>
-  </div>
+  <ng-template #examLoading>
+    <div class="exam-header-section.loading">
+      <p class="loading-text"><i class="fas fa-spinner fa-spin"></i> Loading exam details...</p>
+    </div>
+  </ng-template>
 
-  <!-- Questions -->
-  <div *ngIf="quations && quations.length > 0" class="exam-questions">
+  <!-- ================= EXAM BODY ================= -->
+  <div class="exam-container">
 
-    <div
-      *ngFor="let question of quations; let i = index"
-      class="question-card">
-
-      <div class="question-header">
-        <span class="question-number">
-          Question {{ i + 1 }}
-        </span>
-        <span class="question-points">1 point</span>
-      </div>
-
-      <div class="question-content">
-        <p>{{ question?.content }}</p>
-      </div>
-
-      <div class="options-grid">
-
-        <!-- OPTION A -->
-        <label
-          class="option"
-          [class.selected]="selectedAnswers[question.id] === 'A'">
-
-          <input
-            type="radio"
-            [name]="'option' + question.id"
-            (change)="onOptionSelect(question.id, 'A')"
-            hidden>
-
-          <span class="option-letter">A</span>
-          <span class="option-text">
-            {{ question?.optionA }}
-          </span>
-        </label>
-
-        <!-- OPTION B -->
-        <label
-          class="option"
-          [class.selected]="selectedAnswers[question.id] === 'B'">
-
-          <input
-            type="radio"
-            [name]="'option' + question.id"
-            (change)="onOptionSelect(question.id, 'B')"
-            hidden>
-
-          <span class="option-letter">B</span>
-          <span class="option-text">
-            {{ question?.optionB }}
-          </span>
-        </label>
-
-        <!-- OPTION C -->
-        <label
-          class="option"
-          [class.selected]="selectedAnswers[question.id] === 'C'">
-
-          <input
-            type="radio"
-            [name]="'option' + question.id"
-            (change)="onOptionSelect(question.id, 'C')"
-            hidden>
-
-          <span class="option-letter">C</span>
-          <span class="option-text">
-            {{ question?.optionC }}
-          </span>
-        </label>
-
-        <!-- OPTION D -->
-        <label
-          class="option"
-          [class.selected]="selectedAnswers[question.id] === 'D'">
-
-          <input
-            type="radio"
-            [name]="'option' + question.id"
-            (change)="onOptionSelect(question.id, 'D')"
-            hidden>
-
-          <span class="option-letter">D</span>
-          <span class="option-text">
-            {{ question?.optionD }}
-          </span>
-        </label>
-
+    <!-- Timer -->
+    <div class="timer-container" *ngIf="quations && quations.length > 0">
+      <div class="modern-timer">
+        <div class="timer-icon"><i class="fas fa-stopwatch"></i></div>
+        <div class="timer-text">
+          <span class="timer-label">Time Remaining</span>
+          <span class="timer-value">{{ timerDisplay }}</span>
+        </div>
       </div>
     </div>
 
-    <!-- Submit Button -->
-    <button
-      class="submit-btn"
-      type="button"
-      (click)="onSubmit()"
-      [disabled]="getAnsweredCount() !== quations.length">
+    <!-- Questions Loading -->
+    <div *ngIf="!quations || quations.length === 0" class="modern-loading-state">
+      <div class="modern-spinner"></div>
+      <p>Preparing your exam questions...</p>
+    </div>
 
-      <i class="fas fa-paper-plane"></i>
-      Submit Exam
-    </button>
+    <!-- Questions -->
+    <div *ngIf="quations && quations.length > 0" class="exam-questions">
 
+      <div
+        *ngFor="let question of quations; let i = index"
+        class="modern-card question-card">
+
+        <div class="question-header">
+          <span class="question-badge">
+            Question {{ i + 1 }}
+          </span>
+          <span class="question-points">1 Point</span>
+        </div>
+
+        <div class="question-content">
+          <p>{{ question?.content }}</p>
+        </div>
+
+        <div class="options-grid">
+
+          <!-- OPTION A -->
+          <label
+            class="modern-option"
+            [class.selected]="selectedAnswers[question.id] === 'A'">
+
+            <input
+              type="radio"
+              [name]="'option' + question.id"
+              (change)="onOptionSelect(question.id, 'A')"
+              hidden>
+
+            <span class="option-letter">A</span>
+            <span class="option-text">{{ question?.optionA }}</span>
+            <i class="fas fa-check-circle check-icon" *ngIf="selectedAnswers[question.id] === 'A'"></i>
+          </label>
+
+          <!-- OPTION B -->
+          <label
+            class="modern-option"
+            [class.selected]="selectedAnswers[question.id] === 'B'">
+
+            <input
+              type="radio"
+              [name]="'option' + question.id"
+              (change)="onOptionSelect(question.id, 'B')"
+              hidden>
+
+            <span class="option-letter">B</span>
+            <span class="option-text">{{ question?.optionB }}</span>
+            <i class="fas fa-check-circle check-icon" *ngIf="selectedAnswers[question.id] === 'B'"></i>
+          </label>
+
+          <!-- OPTION C -->
+          <label
+            class="modern-option"
+            [class.selected]="selectedAnswers[question.id] === 'C'">
+
+            <input
+              type="radio"
+              [name]="'option' + question.id"
+              (change)="onOptionSelect(question.id, 'C')"
+              hidden>
+
+            <span class="option-letter">C</span>
+            <span class="option-text">{{ question?.optionC }}</span>
+            <i class="fas fa-check-circle check-icon" *ngIf="selectedAnswers[question.id] === 'C'"></i>
+          </label>
+
+          <!-- OPTION D -->
+          <label
+            class="modern-option"
+            [class.selected]="selectedAnswers[question.id] === 'D'">
+
+            <input
+              type="radio"
+              [name]="'option' + question.id"
+              (change)="onOptionSelect(question.id, 'D')"
+              hidden>
+
+            <span class="option-letter">D</span>
+            <span class="option-text">{{ question?.optionD }}</span>
+            <i class="fas fa-check-circle check-icon" *ngIf="selectedAnswers[question.id] === 'D'"></i>
+          </label>
+
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="exam-actions">
+        <button
+          class="btn-primary submit-exam-btn"
+          type="button"
+          (click)="onSubmit()"
+          [disabled]="getAnsweredCount() !== quations.length">
+          
+          <span>Submit Exam</span>
+          <i class="fas fa-paper-plane"></i>
+        </button>
+        <p class="progress-text" *ngIf="getAnsweredCount() !== quations.length">
+          Answered {{ getAnsweredCount() }} of {{ quations.length }}
+        </p>
+      </div>
+
+    </div>
   </div>
 </div>

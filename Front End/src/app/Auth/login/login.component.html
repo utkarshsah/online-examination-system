@@ -1,10 +1,13 @@
 <div class="login-wrapper">
   <div class="login-container">
-    <div class="login-card">
-      <h1 class="company-name">Online Exam Portal</h1>
-
-      <h2>Welcome Back</h2>
-      <p>Please login to your account</p>
+    <div class="login-card modern-card">
+      <div class="login-header">
+        <div class="icon-wrapper">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h1 class="company-name">Exam Portal</h1>
+        <p class="subtitle">Welcome Back. Please login to your account.</p>
+      </div>
 
       <form
         #loginForm="ngForm"
@@ -14,45 +17,50 @@
 
         <!-- EMAIL -->
         <div class="form-group">
-          <label for="email">Email Address</label>
+          <label for="email" class="modern-label">Email Address</label>
           <input
             type="email"
             id="email"
             name="email"
             [(ngModel)]="loginData.email"
             required
+            class="modern-input"
             placeholder="your@email.com"
           />
         </div>
 
         <!-- PASSWORD -->
         <div class="form-group">
-          <label for="password">Password</label>
+          <label for="password" class="modern-label">Password</label>
           <input
             type="password"
             id="password"
             name="password"
             [(ngModel)]="loginData.password"
             required
+            class="modern-input"
             placeholder="••••••••"
           />
         </div>
 
         <div class="form-options">
-          <label>
-            <input type="checkbox"> Remember me
+          <label class="checkbox-label">
+            <input type="checkbox"> 
+            <span>Remember me</span>
           </label>
 
-          <a routerLink="/forgot-password">Forgot password?</a>
+          <a routerLink="/forgot-password" class="forgot-link">Forgot password?</a>
         </div>
 
         <!-- SUBMIT -->
-        <button type="submit" [disabled]="loginForm.invalid || isSubmitting">
+        <button type="submit" class="btn-primary submit-btn" [disabled]="loginForm.invalid || isSubmitting">
+          <i class="fas fa-sign-in-alt" *ngIf="!isSubmitting"></i>
+          <i class="fas fa-spinner fa-spin" *ngIf="isSubmitting"></i>
           {{ isSubmitting ? 'Signing In...' : 'Sign In' }}
         </button>
 
         <!-- REGISTER LINK -->
-        <p>
+        <p class="register-prompt">
           Don't have an account?
           <a routerLink="/register">Create account</a>
         </p>
